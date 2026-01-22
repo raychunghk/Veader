@@ -1,0 +1,161 @@
+# Detekt configuration for Veader Android project
+# See: https://detekt.dev/docs/configurations/
+
+config:
+  # Enable/disable all rules by default
+  default: true
+
+  # Exclude files from processing
+  excludes: '**/build/**,**/test/**,**/androidTest/**'
+
+build:
+  maxIssues: 10
+  warningsAsErrors: false
+  checkDependencies: true
+
+# Console output configuration
+console-reports:
+  active: true
+  comments:
+    active: true
+    excludes: '**/test/**'
+  complexity:
+    active: true
+  empty-blocks:
+    active: true
+  exceptions:
+    active: true
+  naming:
+    active: true
+  performance:
+    active: true
+  potential-bugs:
+    active: true
+  style:
+    active: true
+
+# Code style rules
+style:
+  active: true
+  MagicNumber:
+    active: false  # Allow magic numbers in tests and some UI code
+  ParameterListWrapping:
+    active: true
+    indentSize: 4
+  StringTemplate:
+    active: true
+  WildcardImport:
+    active: false  # Allow wildcard imports for Compose and Android
+
+# Naming conventions
+naming:
+  active: true
+  ClassNaming:
+    active: true
+  FunctionNaming:
+    active: true
+  VariableNaming:
+    active: true
+  TopLevelPropertyNaming:
+    active: true
+  EnumNaming:
+    active: true
+  ObjectPropertyNaming:
+    active: true
+  PackageNaming:
+    active: true
+  ConstantNaming:
+    active: true
+
+# Complexity rules
+complexity:
+  active: true
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 10
+    thresholdInClasses: 10
+    thresholdInInterfaces: 5
+    thresholdInObjects: 10
+    thresholdInPackages: 10
+  ComplexMethod:
+    active: true
+    threshold: 10
+  NestedScopeDepth:
+    active: true
+    threshold: 3
+
+# Performance rules
+performance:
+  active: true
+  SpreadOperator:
+    active: false  # Allow spread operator in tests
+  ForEachOnRange:
+    active: true
+  LoopWithTooManyJumpStatements:
+    active: true
+    maxJumpCount: 3
+
+# Potential bugs
+potential-bugs:
+  active: true
+  EmptyCatchBlock:
+    active: true
+  HardcodedText:
+    active: false  # Allow hardcoded strings in some cases
+  InvalidPackage:
+    active: true
+  LateinitUsage:
+    active: false  # Allow lateinit in some Android scenarios
+  UnusedImports:
+    active: true
+
+# Empty blocks
+empty-blocks:
+  active: true
+  EmptyCatchBlock:
+    active: true
+  EmptyFunctionBlock:
+    active: true
+  EmptyIfBlock:
+    active: true
+  EmptyTryBlock:
+    active: true
+  EmptyWhenBlock:
+    active: true
+  EmptyWhileBlock:
+    active: true
+
+# Exceptions
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    active: true
+    excludes: '**/test/**'
+  TooGenericExceptionThrown:
+    active: true
+  RethrowCaughtException:
+    active: true
+
+# Comment rules
+comments:
+  active: true
+  EndOfLineFormat:
+    active: false
+  UndocumentedPublicClass:
+    active: false  # Allow undocumented public classes for now
+  UndocumentedPublicFunction:
+    active: false
+
+# Formatting rules
+formatting:
+  active: true
+  Indentation:
+    active: true
+    indentSize: 4
+  MaximumLineLength:
+    active: true
+    maxLineLength: 120
+  TrailingWhitespace:
+    active: true
+  UnusedImports:
+    active: true
