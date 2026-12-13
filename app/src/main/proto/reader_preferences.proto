@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+message ReaderPreferences {
+    int32 font_size = 1;
+    string background_color = 2;
+    string text_color = 3;
+    string font_family = 4;
+    int32 brightness = 5;
+    string locale = 6;
+    bool dark_mode = 7;
+    bool orientation_portrait = 8;
+    int32 line_spacing = 9;
+    string theme_name = 10;
+}
